@@ -1,0 +1,48 @@
+{
+  "project_name": "IDS_CICIDS2017",
+  "dataset": {
+    "name": "CIC-IDS2017",
+    "raw_data_source": "data/raw/GeneratedLabelledFlows/TrafficLabelling/",
+    "raw_data_location_note": "Du lieu CSV goc nam ben trong du an moi tai data/raw/GeneratedLabelledFlows/TrafficLabelling/, giu nguyen tai cho, khong sao chep.",
+    "raw_files": [
+      "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "Monday-WorkingHours.pcap_ISCX.csv",
+      "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "Tuesday-WorkingHours.pcap_ISCX.csv",
+      "Wednesday-workingHours.pcap_ISCX.csv"
+    ]
+  },
+  "task": {
+    "type": "multiclass_classification",
+    "expected_num_classes": 15,
+    "num_classes_note": "So lop du kien (expected), chua xac minh thuc te tren du lieu."
+  },
+  "data_split": {
+    "strategy": "theo thoi luong rieng cua tung lop (per-class)",
+    "train_ratio": 0.70,
+    "validation_ratio": 0.15,
+    "test_ratio": 0.15
+  },
+  "models": [
+    "Logistic Regression",
+    "Random Forest",
+    "XGBoost",
+    "MLP"
+  ],
+  "random_seed": null,
+  "random_seed_note": "Chua duoc thong nhat gia tri cu the. Can nguoi nghien cuu xac nhan truoc khi chay.",
+  "environment": {
+    "management": "Windows",
+    "compute": "Kaggle Notebook"
+  },
+  "workflow": [
+    "EDA",
+    "Preprocessing & Splitting",
+    "Baseline Training",
+    "Hyperparameter Tuning",
+    "Final Evaluation"
+  ]
+}
