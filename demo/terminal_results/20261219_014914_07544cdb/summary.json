@@ -1,0 +1,76 @@
+{
+    "analysis_id": "20261219_014914_07544cdb",
+    "created_at": "2026-12-19T01:49:15.485448",
+    "pcap_info": {
+        "filename": "dos_test.pcap",
+        "original_path": "C:\\IDS-Lab\\Data\\PCAP\\dos_test.pcap",
+        "copied_path": "K:\\MINHKIEN\\HOCTAP\\Nien_luan_co_so_MMT&TT\\IDS_CICIDS2017\\demo\\terminal_results\\20261219_014914_07544cdb\\dos_test.pcap",
+        "size_bytes": 23092
+    },
+    "flow_info": {
+        "total_flows": 2,
+        "feature_count": 67
+    },
+    "model_summary": {
+        "MLP": {
+            "total_flows": 2,
+            "prediction_distribution": {
+                "BENIGN": 2
+            },
+            "average_confidence": 0.9999999875089159,
+            "confidence_percent": 99.99999875089159
+        },
+        "Random Forest": {
+            "total_flows": 2,
+            "prediction_distribution": {
+                "BENIGN": 2
+            },
+            "average_confidence": 0.995,
+            "confidence_percent": 99.5
+        },
+        "Logistic Regression": {
+            "total_flows": 2,
+            "prediction_distribution": {
+                "BENIGN": 2
+            },
+            "average_confidence": 0.98460431153147,
+            "confidence_percent": 98.460431153147
+        },
+        "XGBoost": {
+            "total_flows": 2,
+            "prediction_distribution": {
+                "BENIGN": 2
+            },
+            "average_confidence": 0.9999951720237732,
+            "confidence_percent": 99.99951934814453
+        }
+    },
+    "agreement": {
+        "total_flows": 2,
+        "agreement_flows": 2,
+        "disagreement_flows": 0,
+        "agreement_percent": 100.0,
+        "flow_details": [
+            {
+                "flow_index": 1,
+                "agreement": true,
+                "predictions": {
+                    "MLP": "BENIGN",
+                    "Random Forest": "BENIGN",
+                    "Logistic Regression": "BENIGN",
+                    "XGBoost": "BENIGN"
+                }
+            },
+            {
+                "flow_index": 2,
+                "agreement": true,
+                "predictions": {
+                    "MLP": "BENIGN",
+                    "Random Forest": "BENIGN",
+                    "Logistic Regression": "BENIGN",
+                    "XGBoost": "BENIGN"
+                }
+            }
+        ]
+    }
+}

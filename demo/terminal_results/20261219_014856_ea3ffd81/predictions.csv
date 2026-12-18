@@ -1,0 +1,3 @@
+﻿Flow ID,Src IP,Dst IP,Source Port,Destination Port,Timestamp,Label,MLP_Label,MLP_Confidence,Random_Forest_Label,Random_Forest_Confidence,Logistic_Regression_Label,Logistic_Regression_Confidence,XGBoost_Label,XGBoost_Confidence
+192.168.56.10-192.168.56.20-60968-22-6,192.168.56.10,192.168.56.20,60968,22,18/12/2026 07:35:02 AM,NeedManualLabel,BENIGN,1.0,BENIGN,0.87,DDoS,1.0,SSH-Patator,0.9972162
+192.168.56.10-192.168.56.20-60970-22-6,192.168.56.10,192.168.56.20,60970,22,18/12/2026 07:35:02 AM,NeedManualLabel,BENIGN,1.0,BENIGN,0.67,DDoS,1.0,SSH-Patator,0.9978961

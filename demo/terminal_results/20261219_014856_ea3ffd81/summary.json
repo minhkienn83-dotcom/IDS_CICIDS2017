@@ -1,0 +1,76 @@
+{
+    "analysis_id": "20261219_014856_ea3ffd81",
+    "created_at": "2026-12-19T01:48:57.155670",
+    "pcap_info": {
+        "filename": "ssh_brute_force.pcap",
+        "original_path": "C:\\IDS-Lab\\Data\\PCAP\\ssh_brute_force.pcap",
+        "copied_path": "K:\\MINHKIEN\\HOCTAP\\Nien_luan_co_so_MMT&TT\\IDS_CICIDS2017\\demo\\terminal_results\\20261219_014856_ea3ffd81\\ssh_brute_force.pcap",
+        "size_bytes": 11234
+    },
+    "flow_info": {
+        "total_flows": 2,
+        "feature_count": 67
+    },
+    "model_summary": {
+        "MLP": {
+            "total_flows": 2,
+            "prediction_distribution": {
+                "BENIGN": 2
+            },
+            "average_confidence": 1.0,
+            "confidence_percent": 100.0
+        },
+        "Random Forest": {
+            "total_flows": 2,
+            "prediction_distribution": {
+                "BENIGN": 2
+            },
+            "average_confidence": 0.77,
+            "confidence_percent": 77.0
+        },
+        "Logistic Regression": {
+            "total_flows": 2,
+            "prediction_distribution": {
+                "DDoS": 2
+            },
+            "average_confidence": 1.0,
+            "confidence_percent": 100.0
+        },
+        "XGBoost": {
+            "total_flows": 2,
+            "prediction_distribution": {
+                "SSH-Patator": 2
+            },
+            "average_confidence": 0.9975561499595642,
+            "confidence_percent": 99.755615234375
+        }
+    },
+    "agreement": {
+        "total_flows": 2,
+        "agreement_flows": 0,
+        "disagreement_flows": 2,
+        "agreement_percent": 0.0,
+        "flow_details": [
+            {
+                "flow_index": 1,
+                "agreement": false,
+                "predictions": {
+                    "MLP": "BENIGN",
+                    "Random Forest": "BENIGN",
+                    "Logistic Regression": "DDoS",
+                    "XGBoost": "SSH-Patator"
+                }
+            },
+            {
+                "flow_index": 2,
+                "agreement": false,
+                "predictions": {
+                    "MLP": "BENIGN",
+                    "Random Forest": "BENIGN",
+                    "Logistic Regression": "DDoS",
+                    "XGBoost": "SSH-Patator"
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,66 @@
+{
+    "analysis_id": "20261219_014835_f0a80c17",
+    "created_at": "2026-12-19T01:48:37.257828",
+    "pcap_info": {
+        "filename": "benign_traffic.pcap",
+        "original_path": "C:\\IDS-Lab\\Data\\PCAP\\benign_traffic.pcap",
+        "copied_path": "K:\\MINHKIEN\\HOCTAP\\Nien_luan_co_so_MMT&TT\\IDS_CICIDS2017\\demo\\terminal_results\\20261219_014835_f0a80c17\\benign_traffic.pcap",
+        "size_bytes": 123373
+    },
+    "flow_info": {
+        "total_flows": 1,
+        "feature_count": 67
+    },
+    "model_summary": {
+        "MLP": {
+            "total_flows": 1,
+            "prediction_distribution": {
+                "BENIGN": 1
+            },
+            "average_confidence": 1.0,
+            "confidence_percent": 100.0
+        },
+        "Random Forest": {
+            "total_flows": 1,
+            "prediction_distribution": {
+                "BENIGN": 1
+            },
+            "average_confidence": 0.86,
+            "confidence_percent": 86.0
+        },
+        "Logistic Regression": {
+            "total_flows": 1,
+            "prediction_distribution": {
+                "DDoS": 1
+            },
+            "average_confidence": 1.0,
+            "confidence_percent": 100.0
+        },
+        "XGBoost": {
+            "total_flows": 1,
+            "prediction_distribution": {
+                "BENIGN": 1
+            },
+            "average_confidence": 0.9992615580558777,
+            "confidence_percent": 99.92615509033203
+        }
+    },
+    "agreement": {
+        "total_flows": 1,
+        "agreement_flows": 0,
+        "disagreement_flows": 1,
+        "agreement_percent": 0.0,
+        "flow_details": [
+            {
+                "flow_index": 1,
+                "agreement": false,
+                "predictions": {
+                    "MLP": "BENIGN",
+                    "Random Forest": "BENIGN",
+                    "Logistic Regression": "DDoS",
+                    "XGBoost": "BENIGN"
+                }
+            }
+        ]
+    }
+}

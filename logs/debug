@@ -1,0 +1,4 @@
+2026-12-18 23:34:27 INFO  cic.cs.unb.ca.ifm.Cmd    Please select pcap!
+2026-12-18 23:35:40 INFO  cic.cs.unb.ca.ifm.Cmd    You select: C:\IDS-Lab\Data\PCAP\benign_ssh.pcap
+2026-12-18 23:35:40 INFO  cic.cs.unb.ca.ifm.Cmd    Out folder: C:\IDS-Lab\Data\CSV_Test
+2026-12-18 23:35:40 INFO  cic.cs.unb.ca.ifm.Cmd    CICFlowMeter received 1 pcap file

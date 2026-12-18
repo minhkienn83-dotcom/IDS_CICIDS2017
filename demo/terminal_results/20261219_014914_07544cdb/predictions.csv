@@ -1,0 +1,3 @@
+﻿Flow ID,Src IP,Dst IP,Source Port,Destination Port,Timestamp,Label,MLP_Label,MLP_Confidence,Random_Forest_Label,Random_Forest_Confidence,Logistic_Regression_Label,Logistic_Regression_Confidence,XGBoost_Label,XGBoost_Confidence
+192.168.56.10-192.168.56.20-0-0-0,192.168.56.10,192.168.56.20,0,0,18/12/2026 07:43:10 AM,NeedManualLabel,BENIGN,0.9999999999601401,BENIGN,0.99,BENIGN,0.9995766445105355,BENIGN,1.0
+8.6.0.1-8.0.6.4-0-0-0,8.6.0.1,8.0.6.4,0,0,18/12/2026 07:43:15 AM,NeedManualLabel,BENIGN,0.9999999750576918,BENIGN,1.0,BENIGN,0.9696319785524043,BENIGN,0.99999034

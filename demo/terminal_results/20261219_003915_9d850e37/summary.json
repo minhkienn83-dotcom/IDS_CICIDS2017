@@ -1,0 +1,106 @@
+{
+    "analysis_id": "20261219_003915_9d850e37",
+    "created_at": "2026-12-19T00:39:16.056558",
+    "pcap_info": {
+        "filename": "ssh_failed_test.pcap",
+        "original_path": "C:\\IDS-Lab\\Data\\PCAP\\ssh_failed_test.pcap",
+        "copied_path": "K:\\MINHKIEN\\HOCTAP\\Nien_luan_co_so_MMT&TT\\IDS_CICIDS2017\\demo\\terminal_results\\20261219_003915_9d850e37\\ssh_failed_test.pcap",
+        "size_bytes": 43651
+    },
+    "flow_info": {
+        "total_flows": 5,
+        "feature_count": 67
+    },
+    "model_summary": {
+        "MLP": {
+            "total_flows": 5,
+            "prediction_distribution": {
+                "BENIGN": 5
+            },
+            "average_confidence": 1.0,
+            "confidence_percent": 100.0
+        },
+        "Logistic Regression": {
+            "total_flows": 5,
+            "prediction_distribution": {
+                "DDoS": 5
+            },
+            "average_confidence": 1.0,
+            "confidence_percent": 100.0
+        },
+        "Random Forest": {
+            "total_flows": 5,
+            "prediction_distribution": {
+                "BENIGN": 5
+            },
+            "average_confidence": 0.7839999999999999,
+            "confidence_percent": 78.39999999999999
+        },
+        "XGBoost": {
+            "total_flows": 5,
+            "prediction_distribution": {
+                "BENIGN": 5
+            },
+            "average_confidence": 0.9991549253463745,
+            "confidence_percent": 99.91548919677734
+        }
+    },
+    "agreement": {
+        "total_flows": 5,
+        "agreement_flows": 0,
+        "disagreement_flows": 5,
+        "agreement_percent": 0.0,
+        "flow_details": [
+            {
+                "flow_index": 1,
+                "agreement": false,
+                "predictions": {
+                    "MLP": "BENIGN",
+                    "Logistic Regression": "DDoS",
+                    "Random Forest": "BENIGN",
+                    "XGBoost": "BENIGN"
+                }
+            },
+            {
+                "flow_index": 2,
+                "agreement": false,
+                "predictions": {
+                    "MLP": "BENIGN",
+                    "Logistic Regression": "DDoS",
+                    "Random Forest": "BENIGN",
+                    "XGBoost": "BENIGN"
+                }
+            },
+            {
+                "flow_index": 3,
+                "agreement": false,
+                "predictions": {
+                    "MLP": "BENIGN",
+                    "Logistic Regression": "DDoS",
+                    "Random Forest": "BENIGN",
+                    "XGBoost": "BENIGN"
+                }
+            },
+            {
+                "flow_index": 4,
+                "agreement": false,
+                "predictions": {
+                    "MLP": "BENIGN",
+                    "Logistic Regression": "DDoS",
+                    "Random Forest": "BENIGN",
+                    "XGBoost": "BENIGN"
+                }
+            },
+            {
+                "flow_index": 5,
+                "agreement": false,
+                "predictions": {
+                    "MLP": "BENIGN",
+                    "Logistic Regression": "DDoS",
+                    "Random Forest": "BENIGN",
+                    "XGBoost": "BENIGN"
+                }
+            }
+        ]
+    }
+}

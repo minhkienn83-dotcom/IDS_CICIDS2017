@@ -1,0 +1,149 @@
+﻿from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parent.parent
+
+PREDICTION_FILE = ROOT / "results" / "cicids2017_ddos_predictions.csv"
+MODEL_FILE = ROOT / "results" / "notebook05" / "reports" / "all_4_models_test_summary.csv"
+
+st.set_page_config(
+    page_title="IDS Dashboard - CICIDS2017",
+    page_icon="🛡️",
+    layout="wide"
+)
+
+st.title("🛡️ Hệ thống phát hiện xâm nhập mạng IDS")
+st.caption("Machine Learning-based Intrusion Detection System | CICIDS2017")
+
+if not PREDICTION_FILE.exists():
+    st.error(f"Không tìm thấy file: {PREDICTION_FILE}")
+    st.stop()
+
+df = pd.read_csv(PREDICTION_FILE)
+df.columns = df.columns.str.strip()
+
+required = ["Predicted_Label", "Actual_Label", "Correct"]
+missing = [col for col in required if col not in df.columns]
+
+if missing:
+    st.error(f"File dự đoán thiếu các cột: {missing}")
+    st.stop()
+
+df["Correct"] = df["Correct"].astype(str).str.lower().isin(["true", "1", "yes"])
+
+total = len(df)
+correct = int(df["Correct"].sum())
+wrong = total - correct
+accuracy = correct / total * 100 if total else 0
+
+st.sidebar.header("Điều khiển")
+st.sidebar.write("Nguồn dữ liệu: CICIDS2017 DDoS Demo")
+st.sidebar.write(f"Số mẫu: {total:,}")
+
+labels = sorted(df["Predicted_Label"].dropna().unique().tolist())
+selected_labels = st.sidebar.multiselect(
+    "Lọc loại lưu lượng dự đoán",
+    labels,
+    default=labels
+)
+
+filtered = df[df["Predicted_Label"].isin(selected_labels)].copy()
+
+st.subheader("1. Tổng quan kết quả")
+
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Tổng số luồng", f"{total:,}")
+c2.metric("Dự đoán đúng", f"{correct:,}")
+c3.metric("Dự đoán sai", f"{wrong:,}")
+c4.metric("Accuracy demo", f"{accuracy:.2f}%")
+
+st.divider()
+
+st.subheader("2. Thống kê loại lưu lượng")
+
+left, right = st.columns(2)
+
+with left:
+    st.markdown("**Nhãn dự đoán**")
+    prediction_counts = df["Predicted_Label"].value_counts()
+    st.bar_chart(prediction_counts)
+
+with right:
+    st.markdown("**Nhãn thực tế**")
+    actual_counts = df["Actual_Label"].value_counts()
+    st.bar_chart(actual_counts)
+
+st.divider()
+
+st.subheader("3. Ma trận nhầm lẫn")
+
+matrix = pd.crosstab(
+    df["Actual_Label"],
+    df["Predicted_Label"],
+    rownames=["Thực tế"],
+    colnames=["Dự đoán"]
+)
+
+st.dataframe(matrix, use_container_width=True)
+
+st.divider()
+
+st.subheader("4. Kết quả dự đoán chi tiết")
+
+st.caption("Có thể lọc theo nhãn dự đoán ở thanh bên trái.")
+
+if "Correct" in filtered.columns:
+    filtered["Kết quả"] = filtered["Correct"].map({
+        True: "Đúng",
+        False: "Sai"
+    })
+
+st.dataframe(
+    filtered,
+    use_container_width=True,
+    hide_index=True
+)
+
+st.download_button(
+    label="📥 Tải kết quả dự đoán CSV",
+    data=df.to_csv(index=False).encode("utf-8-sig"),
+    file_name="ids_predictions.csv",
+    mime="text/csv"
+)
+
+st.divider()
+
+st.subheader("5. So sánh các mô hình Machine Learning")
+
+if MODEL_FILE.exists():
+    models = pd.read_csv(MODEL_FILE)
+
+    metric_columns = [
+        "Model",
+        "Accuracy",
+        "Macro_Precision",
+        "Macro_Recall",
+        "Macro_F1",
+        "Weighted_F1"
+    ]
+
+    available = [c for c in metric_columns if c in models.columns]
+
+    st.dataframe(
+        models[available],
+        use_container_width=True,
+        hide_index=True
+    )
+
+    if "Model" in models.columns and "Macro_F1" in models.columns:
+        st.markdown("**So sánh Macro F1-score**")
+        chart = models.set_index("Model")[["Macro_F1"]]
+        st.bar_chart(chart)
+else:
+    st.warning("Chưa tìm thấy file so sánh mô hình.")
+
+st.caption(
+    "Đồ án IDS sử dụng Machine Learning trên bộ dữ liệu CICIDS2017."
+)
